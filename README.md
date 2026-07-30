@@ -1,60 +1,46 @@
-Projet de classification d'images : CIFAR-10
+# CIFAR-10 — Classification d'images (Kaggle)
 
-Ce projet a été développé dans le cadre de la compétition Kaggle "CIFAR-10 - Classification". L'objectif est de construire un modèle de deep learning capable de classifier de petites images en 10 catégories distinctes, telles que des avions, des voitures, des oiseaux, etc.
+[![Kaggle](https://img.shields.io/badge/Kaggle-CIFAR--10-20BEFF.svg)](https://www.kaggle.com/c/cifar-10)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![GitHub stars](https://img.shields.io/github/stars/Mrsaltyx/Cifar-10)](https://github.com/Mrsaltyx/Cifar-10)
 
-🎯 Objectif du projet
+Solution pour la compétition Kaggle « CIFAR-10 - Classification » : classifier des images 32×32 en 10 catégories avec un réseau de neurones convolutif (accuracy).
 
-L'objectif est de développer un modèle capable d'atteindre une haute précision dans la classification d'images de 32x32 pixels issues du jeu de données CIFAR-10. Ce projet met l'accent sur les techniques de vision par ordinateur et les architectures de réseaux de neurones convolutifs (CNN).
+## Ce que fait le projet
 
-La performance du modèle est évaluée en utilisant la précision (accuracy).
+- Analyse exploratoire : visualisation d'échantillons et vérification de l'équilibre des classes.
+- Prétraitement : normalisation des pixels et augmentation de données (rotation, zoom, flip) pour renforcer la robustesse du modèle.
+- Conçoit un CNN complet : couches de convolution (Conv2D) pour l'extraction de caractéristiques, MaxPooling pour la réduction de dimensionnalité, Dropout contre le sur-apprentissage, couches denses pour la classification finale.
+- Entraîne le modèle avec l'optimiseur Adam et early stopping.
+- Évalue la précision sur un jeu de validation et génère le fichier de soumission.
 
-💻 Approche et pipeline
+## Prérequis
 
-La solution est implémentée dans un notebook Jupyter (cifar10_classification.ipynb) et suit un pipeline de deep learning standard :
+- Python 3.10 ou plus récent
+- Les données de la compétition (`train.zip`, `test.zip`, `sample_submission.csv`)
 
-    Exploration des données (EDA) : Visualisation de quelques images et de la distribution des classes pour s'assurer que le jeu de données est équilibré.
+## Installation
 
-    Prétraitement des données :
+```bash
+git clone https://github.com/Mrsaltyx/Cifar-10.git
+cd Cifar-10
 
-        Normalisation des pixels : Les valeurs des pixels sont normalisées (généralement entre 0 et 1) pour faciliter l'entraînement du modèle.
+pip install tensorflow keras pandas numpy scikit-learn matplotlib
+```
 
-        Augmentation de données : Des techniques comme la rotation, le zoom ou le retournement d'image sont appliquées pour augmenter la taille du jeu de données d'entraînement et rendre le modèle plus robuste face aux variations des images.
+## Utilisation
 
-    Construction du modèle (CNN) : Un réseau de neurones convolutif est conçu. Une architecture typique pour ce type de problème inclut :
+Extraire les archives d'images à la racine, puis lancer :
 
-        Plusieurs couches de convolution (Conv2D) pour extraire les caractéristiques des images.
+```bash
+python Cifar-10.py
+```
 
-        Des couches de mise en commun (MaxPooling2D) pour réduire la dimensionnalité.
+Le script entraîne le CNN et produit `submission.csv` au format Kaggle.
 
-        Des couches de régularisation (Dropout) pour prévenir le sur-apprentissage.
+## Structure du projet
 
-        Des couches entièrement connectées (Dense) pour la classification finale.
-
-    Entraînement et optimisation : Le modèle est entraîné en utilisant un optimiseur (comme Adam) et une fonction de perte adaptée à la classification multiclasse (par exemple, categorical_crossentropy). L'early stopping peut être utilisée pour optimiser l'entraînement et prévenir le sur-apprentissage.
-
-    Évaluation et soumission : Le modèle est évalué sur un jeu de données de validation, et un fichier de soumission est généré avec les prédictions sur le jeu de test.
-
-🚀 Guide de démarrage rapide
-
-    Clonez le dépôt.
-
-    Installez les bibliothèques nécessaires :
-    Bash
-
-    pip install tensorflow keras pandas numpy scikit-learn matplotlib
-
-    Téléchargez les jeux de données train.zip, test.zip et sample_submission.csv depuis la page de la compétition et extrayez-les dans le même répertoire que le notebook.
-
-    Exécutez le notebook (cifar10_classification.ipynb) pour lancer l'entraînement du modèle et générer votre fichier de soumission.
-
-📁 Fichiers du projet
-
-    cifar10_classification.ipynb : Le notebook Jupyter contenant le code de la solution.
-
-    train.zip et test.zip : Les jeux de données d'images.
-
-    sample_submission.csv : Un exemple de soumission.
-
-    submission.csv : Le fichier de soumission généré par le modèle.
-
-    README.md : Ce fichier de documentation.
+```text
+Cifar-10/
+  Cifar-10.py  # Pipeline complet : prétraitement, augmentation, CNN, entraînement, soumission
+```
